@@ -8,15 +8,19 @@
 
 **[ZERNIX Dungeon Assistant](https://app.zernix.ru/)**
 
-Сейчас делаю помощника для мастера D&D. Если хочешь посмотреть, как он работает, зайди гостем и нажми «Создать сцену». В [открытом репозитории](https://github.com/ZERNOHKA/ZERNIX-Dungeon-Assistant) оставил раннюю версию на React и Electron. В README показал, как по нажатию кнопки генерируется награда и куда она сохраняется.
+Сейчас делаю помощника для мастера D&D. Создай сцену без регистрации, обнови страницу и открой ту же сцену из «Истории».
+
+В [открытом репозитории](https://github.com/ZERNOHKA/ZERNIX-Dungeon-Assistant) оставил раннюю версию на React и Electron. В README показал, как по нажатию кнопки генерируется награда и куда она сохраняется.
 
 **[Softline Advisor](https://github.com/ZERNOHKA/softline-advisor)**
 
-На хакатоне сделал приложение для подбора ПО. Можно сравнить два предложения и скачать черновик КП. Один из интересных случаев проверяю в [Playwright](https://github.com/ZERNOHKA/softline-advisor/blob/b9fafe48c3ac4350cd5ac1e2ba77ac0a13ee54ec/tests/e2e/workspace.spec.ts#L248-L286). Сервер уже подтвердил выбор, но ответ до браузера не дошёл. При повторном запросе в истории должно остаться одно подтверждение.
+На хакатоне сделал приложение для подбора ПО. В демо можно сравнить две редакции программы и скачать черновик КП. Ключ модели для этого не нужен.
+
+Допустим, ты подтвердил выбор, сервер его сохранил, а до браузера ответ не дошёл. Нажимаешь «Повторить запрос». В [тесте на Playwright](https://github.com/ZERNOHKA/softline-advisor/blob/0a9a9b51b9de08b993f2775635c859c357a1bc43/tests/demo/checkout.spec.ts#L58-L92) проверяю, что в истории осталось одно подтверждение и PDF скачался.
 
 **[Legacy PHP CRM Lab](https://github.com/ZERNOHKA/legacy-php-crm-lab)**
 
-На практике поднимал старую CRM в Docker. Из терминала я видел, что PHP подхватил `php.ini`, а через Apache конфиг не загружался. Вынес этот случай в отдельный стенд и [добавил проверку через HTTP](https://github.com/ZERNOHKA/legacy-php-crm-lab/blob/main/scripts/smoke.py#L60-L80).
+На практике поднимал старую CRM в Docker. Из терминала я видел, что PHP подхватил `php.ini`, а через Apache конфиг не загружался. Собрал отдельный стенд и [воспроизвёл этот сбой](https://github.com/ZERNOHKA/legacy-php-crm-lab/blob/e867e40bda392c5144864e2e10f9730827fb2918/scripts/check-missing-ini.py). Проверка в терминале проходит, а `/health` возвращает 503, хотя все пять записей из базы на месте.
 
 Екатеринбург · удалённо  
 [Telegram](https://t.me/ZERNOHKA) · [Email](mailto:sesterninn69@gmail.com)
